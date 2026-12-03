@@ -1,5 +1,6 @@
 import PageHeader from "../../components/layout/PageHeader";
 import { useState } from "react";
+import { apiFetch as fetch } from "../../api/api";
 
 export default function Announcements() {
   const [message, setMessage] = useState("");

@@ -4,7 +4,7 @@ import {
   useEffect,
   useState,
 } from 'react'
-import API_BASE_URL from '../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../api/api'
 
 const AuthContext = createContext(null)
 
@@ -49,8 +49,19 @@ export function AuthProvider({ children }) {
     fetchCurrentUser()
   }, [])
 
+  useEffect(() => {
+    const handleDemoUserChange = (event) => {
+      setUser(event.detail || null)
+    }
+
+    window.addEventListener('farmart-user-change', handleDemoUserChange)
+    return () =>
+      window.removeEventListener('farmart-user-change', handleDemoUserChange)
+  }, [])
+
   const logout = () => {
     setUser(null)
+    localStorage.removeItem('farmartUser')
   }
 
   return (

@@ -1,12 +1,21 @@
-const LOCAL_API_URL = "http://localhost:5000";
-const RAILWAY_API_URL = "https://farmart-production-d987.up.railway.app";
-const VERCEL_URL = "https://farmart-blue.vercel.app";
+import { mockApiFetch } from './mockApi'
 
-const API_BASE_URL =
-  window.location.hostname === "localhost" 
-    ? LOCAL_API_URL 
-    : RAILWAY_API_URL;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
+export const DEMO_MODE = !API_BASE_URL
 
-export { API_BASE_URL, LOCAL_API_URL, RAILWAY_API_URL, VERCEL_URL };
+export async function apiFetch(url, options = {}) {
+  if (DEMO_MODE) {
+    return mockApiFetch(url, options)
+  }
 
-export default API_BASE_URL;
+  const requestUrl =
+    typeof url === 'string' && url.startsWith('/')
+      ? `${API_BASE_URL}${url}`
+      : url
+
+  return fetch(requestUrl, options)
+}
+
+export { API_BASE_URL }
+
+export default API_BASE_URL

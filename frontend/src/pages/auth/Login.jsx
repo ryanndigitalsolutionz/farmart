@@ -7,7 +7,7 @@ import {
   FaEyeSlash,
   FaGoogle,
 } from 'react-icons/fa'
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch, DEMO_MODE } from '../../api/api'
 
 function Login() {
   const navigate = useNavigate()
@@ -54,6 +54,7 @@ function Login() {
           body: JSON.stringify({
             email: formData.email.trim().toLowerCase(),
             password: formData.password,
+            role: selectedRole,
           }),
         },
       )
@@ -84,6 +85,9 @@ function Login() {
           isLoggedIn: true,
         }),
       )
+      window.dispatchEvent(
+        new CustomEvent('farmart-user-change', { detail: data.user }),
+      )
 
       if (data.user.role === 'farmer') {
         navigate('/farm-setup')
@@ -105,6 +109,11 @@ function Login() {
   }
 
   const handleGoogleLogin = () => {
+    if (DEMO_MODE) {
+      setError('Google sign-in is unavailable in preview mode.')
+      return
+    }
+
     if (!selectedRole) {
       setError('Please select a login role first.')
       return
@@ -644,7 +653,9 @@ function Login() {
               </button>
 
               <p className="google-note">
-                Enabled! Continue securely with your Google account.
+                {DEMO_MODE
+                  ? `Preview mode: use any email and password to continue as a ${selectedRole || 'buyer'}.`
+                  : 'Enabled! Continue securely with your Google account.'}
               </p>
 
             </form>

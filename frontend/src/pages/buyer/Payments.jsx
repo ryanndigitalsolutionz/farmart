@@ -9,7 +9,7 @@ import {
 import PaymentForm from "../../components/payments/PaymentForm";
 import PaymentSummary from "../../components/payments/PaymentSummary";
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Payments() {
     const { id } = useParams();
@@ -87,7 +87,7 @@ function Payments() {
                     setPaymentSuccess(true);
 
                     const orderResponse = await fetch(
-                        `${API_BASE}/orders/${id}`,
+                        `${API_BASE_URL}/orders/${id}`,
                         {
                             credentials: "include",
                         }

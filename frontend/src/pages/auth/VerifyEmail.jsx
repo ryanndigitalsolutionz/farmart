@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FiMail, FiArrowRight } from 'react-icons/fi'
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function VerifyEmail() {
   const navigate = useNavigate()

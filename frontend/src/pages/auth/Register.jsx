@@ -8,7 +8,7 @@ import {
   FaEyeSlash,
   FaGoogle,
 } from 'react-icons/fa'
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch, DEMO_MODE } from '../../api/api'
 
 function Register() {
   const navigate = useNavigate()
@@ -116,6 +116,9 @@ function Register() {
           isLoggedIn: true,
         }),
       )
+      window.dispatchEvent(
+        new CustomEvent('farmart-user-change', { detail: data.user }),
+      )
 
       if (data.user.role === 'farmer') {
         navigate('/farm-setup')
@@ -139,6 +142,11 @@ function Register() {
   }
 
   const handleGoogleRegister = () => {
+    if (DEMO_MODE) {
+      setError('Google sign-in is unavailable in preview mode.')
+      return
+    }
+
     if (!selectedRole) {
       setError('Please select a registration role first.')
       return

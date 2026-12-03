@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import API_BASE_URL from "../../api/api";
+import API_BASE_URL, { apiFetch as fetch } from "../../api/api";
 
 function Orders() {
     const [orders, setOrders] = useState([]);

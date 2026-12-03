@@ -8,7 +8,7 @@ import {
   FaTag,
 } from 'react-icons/fa'
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Wishlist() {
   const navigate = useNavigate()

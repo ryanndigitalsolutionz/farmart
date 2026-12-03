@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FaCheck, FaClock } from 'react-icons/fa'
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function FarmProfile() {
   const [farm, setFarm] = useState({

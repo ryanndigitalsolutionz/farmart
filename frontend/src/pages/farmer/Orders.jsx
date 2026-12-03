@@ -5,7 +5,7 @@ import {
 } from 'react-icons/fa'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Orders() {
   const [activeFilter, setActiveFilter] = useState('All')

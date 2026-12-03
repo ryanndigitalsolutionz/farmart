@@ -11,7 +11,7 @@ import SortDropdown from '../../components/marketplace/SortDropdown'
 import ProductFilterPanel from '../../components/products/filters/ProductFilterPanel'
 import useLivestock from '../../hooks/useLivestock'
 import { useCart } from '../../context/CartContext'
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Marketplace() {
   const [category, setCategory] = useState('livestock')

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "../../context/CartContext";
 import CheckoutSteps from "./CheckoutSteps";
 import Delivery from "../delivery/Delivery";
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 
 function Checkout() {

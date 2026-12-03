@@ -34,6 +34,7 @@ function Sidebar() {
   ];
 
   const handleLogout = () => {
+    localStorage.removeItem("farmartUser");
     navigate("/login");
   };
 

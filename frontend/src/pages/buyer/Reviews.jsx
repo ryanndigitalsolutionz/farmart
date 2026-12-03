@@ -8,7 +8,7 @@ import {
   FaArrowLeft,
 } from 'react-icons/fa'
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Reviews() {
   const [reviews, setReviews] = useState([])
@@ -123,7 +123,7 @@ function Reviews() {
       setSuccess('')
 
       const response = await fetch(
-        `${API_BASE}/reviews/${reviewId}`,
+        `${API_BASE_URL}/reviews/${reviewId}`,
         {
           method: 'PUT',
           credentials: 'include',
@@ -192,7 +192,7 @@ function Reviews() {
       setSuccess('')
 
       const response = await fetch(
-        `${API_BASE}/reviews/${reviewId}`,
+        `${API_BASE_URL}/reviews/${reviewId}`,
         {
           method: 'DELETE',
           credentials: 'include',

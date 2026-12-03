@@ -14,13 +14,9 @@ import {
   rejectFarmer,
 } from "../../services/adminApi";
 import RejectReasonModal from "../../components/common/RejectReasonModal";
+import { demoAdminMetrics } from "../../data/demoData";
 
-const metrics = {
-  total_users: 0,
-  active_listings: 0,
-  gmv_this_month: 0,
-  open_disputes: 0,
-};
+const metrics = demoAdminMetrics;
 
 export default function Dashboard() {
   const [tab, setTab] = useState("farmers");

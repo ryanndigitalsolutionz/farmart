@@ -15,7 +15,7 @@ import {
   Legend,
 } from 'recharts'
 
-import API_BASE_URL from '../../api/api'
+import API_BASE_URL, { apiFetch as fetch } from '../../api/api'
 
 function Analytics() {
   const [analytics, setAnalytics] = useState(null)

@@ -50,6 +50,7 @@ function FarmerDashboardLayout() {
   ]
 
   const handleLogout = () => {
+    localStorage.removeItem('farmartUser')
     navigate('/login')
   }
 
