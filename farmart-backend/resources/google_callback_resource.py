@@ -225,13 +225,13 @@ def google_callback():
     session["user_role"] = user.role
 
     if user.role == "farmer":
-        return redirect("https://farmart-blue.vercel.app/farm-setup")
+        return redirect("https://farmart-kenya.vercel.app/farm-setup")
 
     if user.role == "buyer":
-        return redirect("https://farmart-blue.vercel.app/buyer/marketplace")
+        return redirect("https://farmart-kenya.vercel.app/buyer/marketplace")
 
     if user.role == "admin":
-        return redirect("https://farmart-blue.vercel.app/admin/dashboard")
+        return redirect("https://farmart-kenya.vercel.app/admin/dashboard")
 
     return jsonify(
         {
